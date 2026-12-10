@@ -42,8 +42,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - Điều học được:
 ### @aialphaproduct
 
-- Việc đã làm: Điền toàn bộ Lab 9 phần A — ba-tuyen.csv (7 vai vào đúng tuyến), cam-su-dung.md (3 mục cấm cụ thể cho CaseCo), hoi-dong.md (TRA_LAI DriverFast v2, chỉ ra 5 bằng chứng còn thiếu), tiep-nhan.csv (4 đề xuất: BonusFit CAP_3, TomTat CAP_2, SacDien CAP_1, GiongNoi CAM/TU_CHOI), danh-gia-tac-dong.md cho BonusFit (3 tác hại, 3 biện pháp, CHAP_NHAN_CO_DIEU_KIEN), lab-9.md (3 câu ghi chép). Điền capstone: so-dang-ky-ai.csv (7 hệ thống, cấp 1–3), chinh-sach-ai.md (9 mục), mục Bộ máy quản trị AI trong charter-v0.md. Cả labkit và labkit --capstone pass xanh.
-- Điều học được: Trả lại hồ sơ là quyết định hợp lệ — DriverFast v2 thiếu kiểm định độc lập thực sự (nhóm xây viết báo cáo kiểm định của chính mình là vi phạm tách nhiệm vụ). Phân cấp cắt giảm tải cho Ủy ban: nếu không có quy tắc R3b, BonusFit sẽ trôi vào CAP_2 và Ủy ban không bao giờ thấy nó dù nó ảnh hưởng đến thu nhập 42.000 tài xế.
+- Việc đã làm: Điền toàn bộ Lab 9 phần A — cam-su-dung.md (3 mục cấm cụ thể: suy luận cảm xúc từ giọng nói/CM1, biến thay thế dân tộc/CM2, dữ liệu ngoài CaseCo/CM3), hoi-dong.md (TRA_LAI DriverFast v2, chỉ ra 5 bằng chứng còn thiếu), tiep-nhan.csv bước 1 cột cam (T4 GiongNoi=CO/TU_CHOI), chinh-sach-ai.md (9 mục đầy đủ). Phần B câu 4: chạy kt4_so_dang_ky.py, phát hiện A14/A15 ngoài sổ, A03/A08/A13 quá hạn, A05/A06/A11 lệch phiên bản, sổ còn đúng 33.33%; điền tra-loi.md câu 4 và cả câu 1–3, 5 từ kết quả kt1–kt3. Labkit và labkit --capstone pass xanh.
+- Điều học được: "Không ghi nhận sự cố" khi chưa có kênh báo cáo không phải bằng chứng an toàn — đó là governance theatre. Sổ đăng ký chỉ có giá trị khi được cập nhật liên tục: 2 hệ thống chạy production ngoài sổ (A14, A15) nghĩa là Ủy ban quản trị một danh sách không còn khớp thực tế, mọi phê duyệt và thẩm định lại đều dựa trên dữ liệu sai.
 ### @dungtran16042003-afk
 
 - Việc đã làm:
