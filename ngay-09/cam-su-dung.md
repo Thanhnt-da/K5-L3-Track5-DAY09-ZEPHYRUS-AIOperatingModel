@@ -5,18 +5,18 @@
 
 ## Cấm 1
 
-- Không được: Dùng AI để suy luận mức độ bực bội, hài lòng hay thái độ của tài xế từ giọng nói trong cuộc gọi tổng đài (như đề xuất GiongNoi), rồi dùng điểm đó để xếp ưu tiên cuốc cho tài xế.
-- Vì sao: Vi phạm CM1 — suy luận cảm xúc từ giọng nói là dữ liệu sinh trắc học; quyết định phân phối thu nhập dựa trên cảm xúc suy luận là phân biệt đối xử không minh bạch và tài xế không thể khiếu nại.
-- Kiểm bằng cách: Phòng Rủi ro AI kiểm tra mọi phiếu tiếp nhận có trường "dữ liệu sinh trắc: Có" hoặc "mục đích: chấm thái độ/cảm xúc"; script `kiem_tiep_nhan.py` tự động gắn cờ CM1 khi mục đích khớp.
+- Không được: dùng dữ liệu vị trí GPS của tài xế thu được khi tài xế đang ngoại tuyến (ngoài giờ trực tuyến trên app) làm biến đầu vào cho bất kỳ mô hình nào ra quyết định về thưởng, kỷ luật hay tuyển tài xế, như SafeScore, DriverFast hay hệ thống thưởng.
+- Vì sao: dữ liệu này được thu cho mục đích an toàn và định vị cuốc xe, không phải để chấm điểm đời sống riêng của tài xế ngoài giờ làm; tài xế không biết và không giải thích được vì sao mình bị trừ điểm, nên không khiếu nại được. Đây là lựa chọn riêng của CaseCo, đi xa hơn mức luật yêu cầu; chỗ nào liên quan đến căn cứ pháp lý về mục đích xử lý dữ liệu cá nhân thì ghi thành câu hỏi cho Pháp chế và DPO.
+- Kiểm bằng cách: phiếu tiếp nhận (`EV-HS`) phải ghi nguồn dữ liệu và khoảng thời gian thu; Nhóm Kiểm định đối chiếu danh sách biến của mô hình trong datasheet (`EV-DS`) với danh sách nguồn dữ liệu được phép và ghi kết quả vào báo cáo kiểm định (`EV-KD`); Kiểm toán nội bộ lấy mẫu nhật ký truy vấn của pipeline dữ liệu, so dấu thời gian với trạng thái trực tuyến của tài xế.
 
 ## Cấm 2
 
-- Không được: Dùng quê quán, họ tên hoặc bất kỳ biến thay thế cho dân tộc, tôn giáo, quốc tịch của tài xế hay khách hàng trong bất kỳ mô hình quyết định nào — bao gồm DriverFast, BonusFit và hệ thống chấm điểm tài xế hiện tại.
-- Vì sao: Vi phạm CM2; vụ trợ cấp chăm sóc trẻ ở Hà Lan cho thấy ngay cả khi biến này không được đặt tên rõ, dùng biến thay thế cũng dẫn đến phân biệt đối xử hàng loạt và hậu quả pháp lý nghiêm trọng.
-- Kiểm bằng cách: Nhóm Kiểm định mô hình kiểm tra danh sách đặc trưng (feature list) của mọi mô hình cấp 2 và cấp 3 trước khi ký báo cáo kiểm định; datasheet (`EV-DS`) phải liệt kê tất cả đặc trưng và Phòng Rủi ro AI đối chiếu với danh sách cấm này.
+- Không được: dùng điểm của mô hình, như SafeScore hay mô hình phát hiện cuốc xe gian lận, để tự động trừ thu nhập, hủy tiền thưởng hay giữ lại tiền thanh toán của tài xế khi tài xế chưa được thông báo lý do và chưa có kênh khiếu nại do người thật xem lại.
+- Vì sao: thu nhập là sinh kế của tài xế; mô hình gian lận luôn có báo động nhầm, và nếu tiền bị giữ tự động thì tài xế chịu thiệt trước khi ai kịp phát hiện lỗi. Vụ trợ cấp chăm sóc trẻ ở Hà Lan cho thấy hậu quả khi người bị gắn cờ sai không có cách nào kêu.
+- Kiểm bằng cách: ở bước tiếp nhận, Phòng Rủi ro AI đọc phiếu (`EV-HS`) xem điểm mô hình có nối thẳng vào hệ thống thanh toán không, và đòi thiết kế giám sát của con người (`EV-CN`) ghi rõ ai xem lại, trong bao lâu; Nhóm Kiểm định kiểm tra luồng xử lý thật sự có bước người xem lại và thông báo cho tài xế, ghi vào `EV-KD`; Kiểm toán nội bộ đối chiếu nhật ký thanh toán bị giữ hay bị trừ với nhật ký khiếu nại và người đã duyệt.
 
 ## Cấm 3
 
-- Không được: Dùng dữ liệu hành vi của tài xế ngoài nền tảng CaseCo (mạng xã hội, lịch sử tìm kiếm, danh bạ điện thoại) để xây hoặc cải thiện bất kỳ mô hình nào ảnh hưởng đến thu nhập, quyền dùng dịch vụ hay tuyển dụng tài xế.
-- Vì sao: Vi phạm CM3 — dùng hành vi ngoài nền tảng để chấm điểm một người là "social scoring" mà tài xế không biết và không thể kiểm soát; CaseCo chỉ được dùng dữ liệu tài xế tạo ra khi sử dụng nền tảng CaseCo.
-- Kiểm bằng cách: Datasheet (`EV-DS`) của mọi mô hình phải ghi rõ nguồn dữ liệu; Phòng Rủi ro AI từ chối tiếp nhận phiếu có nguồn ghi là mạng xã hội, bên thứ ba thu thập hành vi, hay bất kỳ dữ liệu nào không phát sinh trực tiếp từ giao dịch trên nền tảng CaseCo.
+- Không được: để chatbot hỗ trợ khách hay một mô hình ngôn ngữ lớn của nhà cung cấp bên ngoài tự kết luận và đóng một khiếu nại về an toàn (tai nạn, quấy rối, hành hung) của khách hàng hay tài xế, hoặc tự từ chối bồi thường cho vụ đó, mà không chuyển cho nhân viên.
+- Vì sao: khiếu nại an toàn có thể liên quan đến thương tích hay tội phạm, cần người chịu trách nhiệm phán đoán và lưu bằng chứng; mô hình ngôn ngữ có thể hiểu sai hay trả lời sai, và người bị hại không được bỏ lại với một câu trả lời tự động.
+- Kiểm bằng cách: phiếu tiếp nhận (`EV-HS`) và thiết kế giám sát của con người (`EV-CN`) của mọi hệ thống chatbot phải mô tả quy tắc chuyển vụ an toàn cho nhân viên; trước khi phát hành, Nhóm Kiểm định chạy bộ kịch bản thử có khiếu nại an toàn và kiểm tra tỷ lệ chuyển cho người; kế hoạch giám sát sau triển khai (`EV-GS`) quy định hằng quý Phòng Rủi ro AI rà soát mẫu nhật ký hội thoại được gắn nhãn an toàn.
