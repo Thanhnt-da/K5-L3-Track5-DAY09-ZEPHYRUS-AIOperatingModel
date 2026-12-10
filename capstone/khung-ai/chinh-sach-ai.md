@@ -38,9 +38,19 @@
 
 ## 6. Sử dụng bị cấm
 
+Hai nhóm mục cấm. Nhóm A là mức sàn theo danh sách CM1–CM5 trong `du-lieu/quy-tac-phan-cap.md`, dùng ở bước sàng lọc tiếp nhận. Nhóm B là ba mục CaseCo tự đặt thêm, đi xa hơn mức luật yêu cầu, chi tiết trong `ngay-09/cam-su-dung.md` (chu trình 2).
+
+### A · Mức sàn theo CM1–CM5
+
 - Không dùng AI để suy luận cảm xúc, thái độ, mức hài lòng của tài xế hay nhân viên từ khuôn mặt hay giọng nói để ra quyết định ảnh hưởng đến thu nhập hoặc phân phối công việc. Vì sao: suy luận cảm xúc từ sinh trắc học là quyết định không minh bạch, không khiếu nại được. Kiểm: Phòng Rủi ro AI gắn cờ tự động mọi phiếu tiếp nhận có trường dữ liệu sinh trắc và mục đích chấm thái độ.
 - Không dùng dân tộc, tôn giáo, quốc tịch hay biến thay thế cho chúng (quê quán, họ) trong bất kỳ mô hình nào ra quyết định về tài xế hay khách hàng. Vì sao: bài học từ vụ trợ cấp chăm sóc trẻ ở Hà Lan cho thấy biến thay thế cũng gây phân biệt đối xử hàng loạt. Kiểm: Nhóm Kiểm định xem danh sách đặc trưng trước khi ký báo cáo kiểm định.
 - Không dùng dữ liệu hành vi của tài xế ngoài nền tảng CaseCo (mạng xã hội, danh bạ, lịch sử tìm kiếm) để xây hoặc cải thiện mô hình ảnh hưởng đến thu nhập hay tuyển dụng. Vì sao: tài xế không biết dữ liệu này được thu thập và không thể kiểm soát. Kiểm: datasheet của mọi mô hình phải ghi nguồn dữ liệu; Phòng Rủi ro AI từ chối phiếu có nguồn ngoài nền tảng CaseCo.
+
+### B · CaseCo cấm thêm
+
+- Không dùng dữ liệu GPS của tài xế thu khi tài xế ngoại tuyến làm biến cho mô hình ra quyết định về thưởng, kỷ luật hay tuyển tài xế (SafeScore, DriverFast, hệ thống thưởng). Vì sao: dữ liệu thu cho an toàn và định vị cuốc xe, không để chấm điểm đời sống riêng ngoài giờ làm. Kiểm: phiếu tiếp nhận (`EV-HS`) ghi nguồn và thời gian thu; Nhóm Kiểm định đối chiếu danh sách biến trong `EV-DS`; Kiểm toán nội bộ lấy mẫu nhật ký truy vấn.
+- Không dùng điểm mô hình (SafeScore, phát hiện cuốc gian lận) để tự động trừ thu nhập, hủy thưởng hay giữ tiền thanh toán của tài xế khi chưa thông báo lý do và chưa có kênh khiếu nại do người thật xem lại. Vì sao: mô hình gian lận luôn có báo động nhầm, tài xế chịu thiệt trước khi lỗi được phát hiện. Kiểm: `EV-CN` ghi ai xem lại, trong bao lâu; Nhóm Kiểm định kiểm tra luồng xử lý; Kiểm toán nội bộ đối chiếu nhật ký thanh toán với nhật ký khiếu nại.
+- Không để chatbot hay mô hình ngôn ngữ lớn của nhà cung cấp bên ngoài tự kết luận, đóng hay từ chối bồi thường một khiếu nại về an toàn (tai nạn, quấy rối, hành hung) mà không chuyển cho nhân viên. Vì sao: vụ an toàn cần người chịu trách nhiệm phán đoán và lưu bằng chứng. Kiểm: `EV-HS` và `EV-CN` mô tả quy tắc chuyển cho người; Nhóm Kiểm định chạy kịch bản thử trước phát hành; theo `EV-GS`, Phòng Rủi ro AI rà soát nhật ký hội thoại hằng quý.
 
 ## 7. Sổ đăng ký và tiếp nhận
 
