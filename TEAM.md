@@ -46,6 +46,6 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - Điều học được: "Không ghi nhận sự cố" khi chưa có kênh báo cáo không phải bằng chứng an toàn — đó là governance theatre. Sổ đăng ký chỉ có giá trị khi được cập nhật liên tục: 2 hệ thống chạy production ngoài sổ (A14, A15) nghĩa là Ủy ban quản trị một danh sách không còn khớp thực tế, mọi phê duyệt và thẩm định lại đều dựa trên dữ liệu sai.
 ### @dungtran16042003-afk
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Rà lại và sửa phần phân cấp, phê duyệt và sổ đăng ký (Lab 9 bước 2 đến 4, capstone) theo quy-tac-phan-cap.md: thêm R3a cho BonusFit, R3c cho GiongNoi; xếp lại A01, A03 từ CAP_1 sang CAP_2 vì có dữ liệu cá nhân và khách thấy kết quả; bổ sung R3a, R3b, R2c còn thiếu cho A05, A06, A08, A11; bỏ các tháng kiểm định không có nguồn (ghi CHUA); đổi chủ hệ thống A05 từ tuyến 2 sang tuyến 1. Chạy kt1, kt2 và viết lại phần giải thích của câu 1, câu 2 trong tra-loi.md theo số trong ket-qua/.
+- Điều học được: Máy chỉ kiểm hình thức nên một sổ có thể xanh mà vẫn sai: thiếu một quy tắc R3 hay xếp nhầm cấp thì chỉ người đọc đối chiếu với quy tắc mới thấy. Số liệu kt1, kt2 cho thấy cấp phân tầng giúp Ủy ban nhẹ hơn nhiều so với một cửa (0% so với 96,67% quá SLA), và thêm sức chứa không thay được việc đổi chu kỳ.
 
