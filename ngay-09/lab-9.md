@@ -20,3 +20,5 @@
 - `du-lieu/bang-chung.csv`: Mã bằng chứng EV-HS, EV-KD, EV-AIIA, EV-PC, EV-DPIA, EV-NCC
 - `du-lieu/nguoi-phe-duyet.csv`: Mã UB_AI, DPO, RR_AI, CHU_HT
 - `du-lieu/ho-so-hoi-dong.md`: Hồ sơ DriverFast v2 và bằng chứng còn thiếu
+- Chu trình 3 (DriverFast v2): [hồ sơ trình Ủy ban](../du-lieu/ho-so-hoi-dong.md), [danh mục bằng chứng](../du-lieu/bang-chung.csv) và [quy tắc phân cấp](../du-lieu/quy-tac-phan-cap.md).
+- Đánh giá tác động BonusFit và FaceCheck: [phiếu T1](../du-lieu/de-xuat-tiep-nhan.md), [tóm tắt đánh giá tác động](../du-lieu/tom-tat-danh-gia-tac-dong.md), [danh mục AI](../capstone/khung-ai/danh-muc-ai.csv) và [DPIA Ngày 6](https://github.com/aialphaproduct/K5-L3-Track5-DAY06-MRX-PrivacyLaw/blob/main/ngay-06/dpia.md).

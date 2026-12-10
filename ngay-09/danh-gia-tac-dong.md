@@ -1,44 +1,44 @@
 # Đánh giá tác động · T1 BonusFit · Lab 9 bước 5
 
-> Bản rút gọn theo cấu trúc trong `du-lieu/tom-tat-danh-gia-tac-dong.md`. Thay mọi "…" bằng nội dung của nhóm.
+> Đánh giá trước triển khai theo phiếu tiếp nhận T1. Mức khả năng là ước lượng ban đầu cần kiểm chứng trong thử nghiệm.
 > Mức nghiêm trọng và khả năng: 1 thấp, 2 vừa, 3 cao. Đảo ngược được: `CO`, `KHONG` hoặc `MOT_PHAN`.
 > Chạy `python3 scripts/kiem_danh_gia.py`.
 
 ## 1. Hệ thống và bối cảnh
 
-- Mục đích và quyết định hệ thống đưa ra: BonusFit dự báo độ nhạy của từng tài xế với tiền thưởng và tự động đặt mục tiêu số chuyến cùng mức thưởng tuần riêng cho từng người. Mỗi thứ Hai, app tài xế hiển thị mục tiêu và mức thưởng tương ứng mà không có nhân viên nào duyệt từng mức.
-- Ai dùng kết quả, có người duyệt trước không: Hệ thống thưởng gửi thẳng vào app tài xế; không có người duyệt từng quyết định cá nhân. Giám đốc Vận hành tài xế duyệt khung chính sách tổng, không duyệt mức của từng tài xế.
-- Ai bị ảnh hưởng, bao nhiêu người, ở đâu: Khoảng 42.000 tài xế tại Việt Nam và tài xế tại Ba Lan khi mở dịch vụ; ảnh hưởng trực tiếp đến thu nhập hàng tuần.
+- Mục đích và quyết định hệ thống đưa ra: Dự báo độ nhạy với tiền thưởng của từng tài xế từ lịch sử chuyến, thu nhập theo tuần, giờ trực tuyến và tỷ lệ nhận cuốc. Dùng dự báo để đặt số chuyến mục tiêu và mức thưởng tuần cho từng người.
+- Ai dùng kết quả, có người duyệt trước không: Hệ thống thưởng gửi mục tiêu thẳng vào app tài xế mỗi thứ Hai. Phiếu T1 chưa có bước duyệt từng mức.
+- Ai bị ảnh hưởng, bao nhiêu người, ở đâu: Khoảng 42.000 tài xế tại Việt Nam, cộng thêm tài xế ở Ba Lan khi mở dịch vụ (chưa có số lượng). Cần xem riêng tài xế bán thời gian, người chạy ở khu vực ít cuốc và người có ít lịch sử chuyến. Hành khách và người đi đường cũng có thể chịu rủi ro nếu tài xế kéo dài giờ lái để đạt thưởng.
 
 ## 2. Dùng lại từ DPIA
 
-- Phần lấy từ DPIA Ngày 6 (luồng dữ liệu, cơ sở pháp lý, biện pháp bảo vệ dữ liệu): Luồng dữ liệu lịch sử chuyến và thu nhập tuần đã được xác định; cơ sở pháp lý dùng hợp đồng lao động (thực hiện hợp đồng); biện pháp bảo vệ gồm mã hóa và hạn chế truy cập đã ghi trong DPIA.
-- Phần DPIA không trả lời được, nên phải đánh giá thêm ở đây: DPIA không xét tác hại từ mô hình ra quyết định về thu nhập — đặc biệt là mô hình sai theo nhóm tài xế, thiếu kênh khiếu nại, và tác động tích lũy khi tài xế chạy quá giờ an toàn để đạt mục tiêu hệ thống đặt ra.
+- Phần lấy từ DPIA Ngày 6 (luồng dữ liệu, cơ sở pháp lý, biện pháp bảo vệ dữ liệu): Phần SafeScore ghi luồng từ app tới kho tài xế và chặng từ kho tới bộ phận thưởng, có trường thu nhập tuần. Dùng lại sơ đồ làm điểm xuất phát, cùng cách rà căn cứ theo từng mục đích, giảm trường thu thập, giới hạn lưu giữ và cho tài xế xem, sửa dữ liệu. DPIA cho SafeScore chưa xác nhận căn cứ hay luồng xử lý của BonusFit. Trước thử nghiệm, DPO phải xác nhận nguồn của cả bốn trường T1, mục đích mới, bên nhận, nơi xử lý và thời hạn lưu theo từng thị trường. [DPIA Ngày 6 · FaceCheck và SafeScore](https://github.com/aialphaproduct/K5-L3-Track5-DAY06-MRX-PrivacyLaw/blob/main/ngay-06/dpia.md)
+- Phần DPIA không trả lời được, nên phải đánh giá thêm ở đây: Ai mất cơ hội nhận thưởng, mục tiêu có khuyến khích lái quá lâu không, và tài xế có thể yêu cầu sửa mục tiêu hay nhận lại khoản thưởng bị tính sai trong tuần không.
 
 ## 3. Tác hại
 
 | Tác hại | Ai chịu | Nghiêm trọng (1–3) | Khả năng (1–3) | Đảo ngược được |
 |---|---|---|---|---|
-| Mục tiêu cá nhân hóa thúc đẩy tài xế lái quá giờ an toàn để đạt thưởng | Tài xế, hành khách | 3 | 2 | MOT_PHAN |
-| Mô hình định giá khác nhau cho tài xế tương tự gây phân biệt thu nhập không minh bạch | Tài xế | 2 | 2 | CO |
-| Tài xế không biết mục tiêu được tính thế nào và không có cách khiếu nại mức thưởng sai | Tài xế | 2 | 3 | CO |
+| B1. Mục tiêu quá sức ở khu vực ít cuốc hoặc với người làm bán thời gian làm giảm cơ hội nhận thưởng và thu nhập. | Tài xế ở vùng ít cuốc, tài xế bán thời gian | 3 | 2 | MOT_PHAN |
+| B2. Tài xế gần đạt mốc thưởng kéo dài giờ lái hoặc bỏ nghỉ, dẫn tới mệt mỏi và có thể gây tai nạn. | Tài xế, hành khách, người đi đường | 3 | 2 | KHONG |
+| B3. Số chuyến hoặc giờ trực tuyến bị ghi sai làm mục tiêu tuần lệch. Tài xế không biết dữ liệu nào cần sửa và có thể mất cơ hội đạt thưởng trước khi tuần kết thúc. | Tài xế có bản ghi thiếu hoặc sai | 2 | 2 | MOT_PHAN |
 
 ## 4. Quyền và lợi ích bị chạm tới
 
-- Quyền không bị phân biệt đối xử trong phân phối thu nhập: mô hình có thể tạo chênh lệch hệ thống giữa các nhóm tài xế.
-- Quyền được giải thích và khiếu nại: hiện tại tài xế không nhận được giải thích về mức thưởng và không có kênh phản hồi chính thức.
-- An toàn cá nhân: mục tiêu được cá nhân hóa theo lịch sử hành vi có thể vô tình khuyến khích làm việc quá mức.
+- Cơ hội nhận thưởng công bằng, thu nhập, an toàn khi làm việc, quyền riêng tư và khả năng hiểu, phản đối và yêu cầu người xem lại quyết định.
 
 ## 5. Biện pháp
 
 | Cho tác hại | Biện pháp | Người chịu trách nhiệm |
 |---|---|---|
-| Lái quá giờ an toàn | Gắn giới hạn cứng: hệ thống không gửi mục tiêu khi tài xế đã vượt 10 tiếng lái trong ngày; theo dõi chỉ số làm thêm giờ hàng tuần | Giám đốc Vận hành tài xế |
-| Phân biệt thu nhập | Nhóm Kiểm định chạy kiểm định công bằng theo nhóm tài xế (giới tính, khu vực) trước khi triển khai và 6 tháng một lần sau đó | Nhóm Kiểm định mô hình |
-| Không có kênh khiếu nại | Thêm mục "Hỏi về mục tiêu tuần" trong app tài xế; nhân viên Vận hành xem xét trong 3 ngày làm việc | Giám đốc Vận hành tài xế |
+| B1 | Chạy thử mô phỏng với chính sách thưởng hiện hành làm đối chứng. So tỷ lệ đạt thưởng và thu nhập thưởng theo vùng, khung giờ và mức hoạt động tại điều kiện làm việc tương đương. Đặt giới hạn chênh lệch trước thử nghiệm, chuyển mục tiêu vượt giới hạn cho người duyệt và truy trả khoản thiếu khi phát hiện sai. | Giám đốc Vận hành tài xế |
+| B2 | Loại mục tiêu cần vượt giờ lái an toàn, giữ nguyên quyền nhận thưởng đã đạt khi tài xế nghỉ và tránh nhắc chạy thêm lúc gần giới hạn. Nếu mục tiêu hoặc thông báo nào khuyến khích vượt giới hạn, dừng ngay đợt thử và quay về chính sách thưởng hiện hành. | Giám đốc Vận hành tài xế |
+| B3 | Hiển thị dữ liệu tổng hợp và cách hình thành mục tiêu ngay trong app. Cho yêu cầu xem lại, giữ mức thưởng cũ trong khi xử lý và yêu cầu nhân viên có quyền sửa mục tiêu phản hồi trong hai ngày làm việc, trước khi chốt thưởng tuần. | Giám đốc Chăm sóc khách hàng |
 
 ## 6. Rủi ro còn lại và đề xuất
 
-- Rủi ro còn lại sau biện pháp: Giới hạn cứng giờ lái giảm rủi ro an toàn nhưng không loại bỏ hoàn toàn; kiểm định công bằng có thể không phát hiện phân biệt đối xử tinh tế theo các biến ẩn chưa xét đến.
-- Đề xuất: CHAP_NHAN_CO_DIEU_KIEN — triển khai thí điểm 500 tài xế tại một thành phố trước khi mở rộng toàn quốc; Nhóm Kiểm định đánh giá kết quả thí điểm sau 60 ngày.
-- Điều kiện hoặc lý do: Quy mô 42.000 tài xế và tác động trực tiếp đến thu nhập khiến việc sửa sai sau triển khai toàn diện tốn kém hơn nhiều so với thí điểm kiểm soát trước.
+- Rủi ro còn lại sau biện pháp: Nhu cầu cuốc thay đổi theo vùng và tuần, nên chênh lệch thu nhập vẫn có thể quay lại sau khi mô hình thay đổi. Truy trả thưởng chỉ bù được tiền đã mất. Thời gian và cơ hội nhận cuốc trong tuần không thể khôi phục đầy đủ.
+- Đề xuất: CHAP_NHAN_CO_DIEU_KIEN
+- Điều kiện hoặc lý do: Trước tiên chạy mô phỏng không ảnh hưởng đến tiền thưởng. Chỉ đưa vào thử nghiệm giới hạn tại Việt Nam nếu Nhóm Kiểm định mô hình ký báo cáo độc lập, DPO duyệt DPIA cập nhật và Ủy ban duyệt ngưỡng công bằng, giới hạn giờ lái, quy trình khiếu nại và phương án quay lui. Giám đốc Vận hành tài xế theo dõi hằng tuần và dừng thử nghiệm nếu vượt ngưỡng đã duyệt. Phải thẩm định lại trước khi mở ở Ba Lan.
+
+Căn cứ tình huống và phương pháp gồm [phiếu tiếp nhận T1](../du-lieu/de-xuat-tiep-nhan.md#t1--bonusfit-mục-tiêu-và-mức-thưởng-tuần-riêng-cho-từng-tài-xế), [tóm tắt đánh giá tác động](../du-lieu/tom-tat-danh-gia-tac-dong.md) và [quy tắc phân cấp](../du-lieu/quy-tac-phan-cap.md).

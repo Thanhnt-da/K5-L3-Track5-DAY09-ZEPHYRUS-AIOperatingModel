@@ -38,8 +38,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - Điều học được:
 ### @hann1holic
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Ghi biên bản trả lại hồ sơ DriverFast v2, chỉ rõ bằng chứng cần bổ sung và người phụ trách trước khi trình lại Ủy ban.
+- Điều học được: AUC 0,81 do nhóm phát triển báo cáo chưa cho Ủy ban biết mô hình sẽ từ chối nhầm bao nhiêu ứng viên ở ngưỡng 0,2 tại Ba Lan. Để ra quyết định, Ủy ban cần kiểm định độc lập đúng ngưỡng và đúng nhóm ứng viên sẽ chịu tác động.
 ### @aialphaproduct
 
 - Việc đã làm: Điền toàn bộ Lab 9 phần A — cam-su-dung.md (3 mục cấm cụ thể: suy luận cảm xúc từ giọng nói/CM1, biến thay thế dân tộc/CM2, dữ liệu ngoài CaseCo/CM3), hoi-dong.md (TRA_LAI DriverFast v2, chỉ ra 5 bằng chứng còn thiếu), tiep-nhan.csv bước 1 cột cam (T4 GiongNoi=CO/TU_CHOI), chinh-sach-ai.md (9 mục đầy đủ). Phần B câu 4: chạy kt4_so_dang_ky.py, phát hiện A14/A15 ngoài sổ, A03/A08/A13 quá hạn, A05/A06/A11 lệch phiên bản, sổ còn đúng 33.33%; điền tra-loi.md câu 4 và cả câu 1–3, 5 từ kết quả kt1–kt3. Labkit và labkit --capstone pass xanh.
