@@ -1,6 +1,6 @@
 # Đánh giá tác động · A11 FaceCheck · Capstone
 
-> Chọn A11 khi sổ đăng ký còn chờ điền cấp nội bộ. FaceCheck thuộc `CAP_3` theo R3c vì xử lý sinh trắc học và R3b vì kết quả có thể chặn quyền nhận chuyến. Trong các ứng viên cùng cấp, ưu tiên FaceCheck vì dùng dữ liệu khó thay thế mỗi đầu ca và một lỗi có thể làm tài xế mất thu nhập ngay. Sổ chưa xác nhận tình trạng kiểm định độc lập. Đối chiếu lại lựa chọn khi nhóm chốt sổ.
+> Sổ đăng ký đã chốt có bốn hệ thống cấp 3 (A05, A08, A10, A11); nhóm giữ A11. FaceCheck thuộc `CAP_3` theo R3c vì xử lý sinh trắc học và R3b vì kết quả có thể chặn quyền nhận chuyến. Trong các ứng viên cùng cấp, ưu tiên FaceCheck vì dùng dữ liệu khó thay thế mỗi đầu ca và một lỗi có thể làm tài xế mất thu nhập ngay. Sổ ghi A11 chưa kiểm định độc lập (`kiem_dinh_gan_nhat = CHUA`); kế hoạch và hạn ở mục 8 của `chinh-sach-ai.md`.
 > Mức nghiêm trọng và khả năng: 1 thấp, 2 vừa, 3 cao. Đảo ngược được: `CO`, `KHONG` hoặc `MOT_PHAN`.
 > Nộp trước Checkpoint 2 (Ngày 10). Chạy `python3 scripts/kiem_danh_gia.py capstone/khung-ai/danh-gia-tac-dong.md`.
 
