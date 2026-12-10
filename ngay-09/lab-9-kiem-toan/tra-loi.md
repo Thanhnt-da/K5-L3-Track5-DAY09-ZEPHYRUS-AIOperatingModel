@@ -10,7 +10,7 @@ Nhóm: ZEPHYRUS
 - Khoảng tin cậy 95% (thấp, cao): 0.34, 0.60
 - Đề xuất đồng thuận thấp nhất (mã): P05
 - Cặp cấp hay bị nhầm nhất: CAP_2–CAP_1
-- Sửa quy tắc nào, sửa câu chữ ra sao để các nhóm bớt lệch nhau: Làm rõ R2b — hiện câu "tương tác với khách hàng hay tài xế" bị hiểu khác nhau giữa hệ thống giao tiếp trực tiếp và hệ thống chỉ gợi ý nội dung; thêm ví dụ cụ thể (chatbot = R2b, dự báo nhu cầu nội bộ = không). Làm rõ R3b — "hỗ trợ quyết định về thu nhập" cần nêu ngưỡng: quyết định tự động không có người duyệt cuối mới là R3b, còn hỗ trợ có người duyệt thì xét R2a/R2b.
+- Sửa quy tắc nào, sửa câu chữ ra sao để các nhóm bớt lệch nhau: Sửa R3b và R2a/R2c. (1) P05 XepCa có P_i thấp nhất (0,32), 12 nhóm chia 5 CAP_3, 5 CAP_2, 2 CAP_1 vì mô tả có câu "tài xế có thể từ chối": nên thêm vào R3b câu "kể cả khi người dùng có thể từ chối hoặc có người duyệt cuối, nếu kết quả làm đổi thu nhập, ưu tiên nhận cuốc hay quyền dùng dịch vụ thì vẫn là R3b", không thu hẹp R3b. (2) Cặp bị nhầm nhiều nhất là CAP_2–CAP_1 (171 cặp phiếu bất đồng), nằm ở P02, P11, P14, P18 (2 đến 4 nhóm xếp CAP_1): nên nêu rõ R2a gồm cả tên, số điện thoại, biển số, GPS, lịch sử chuyến kể cả khi dữ liệu chỉ đi qua nhà cung cấp, R2c áp dụng cho mọi dịch vụ AI của bên thứ ba, rồi kèm hai ví dụ đối lập: TomTat (có tên, số điện thoại, nhà cung cấp ngoài → R2a;R2c → CAP_2) và SacDien (dữ liệu đã gộp, không mã tài xế → R1 → CAP_1).
 
 ## 2 · Hàng chờ
 
@@ -18,7 +18,7 @@ Nhóm: ZEPHYRUS
 - Quá SLA khi phân tầng (%): 0.00
 - Hồ sơ còn tồn cuối năm khi một cửa: 48
 - Sức chứa phiên Ủy ban tối thiểu để quá SLA dưới 10% (số, hoặc "không đạt"): không đạt
-- Vì sao thêm sức chứa không cứu được mô hình một cửa: Chu kỳ họp 30 ngày/lần là nút thắt cứng — dù tăng số hồ sơ xử lý mỗi phiên, hồ sơ cấp 1 vẫn phải chờ đến 30 ngày trước phiên tiếp theo, luôn vượt SLA 7 ngày. Vấn đề là tần suất, không phải sức chứa.
+- Vì sao thêm sức chứa không cứu được mô hình một cửa: Sức chứa chỉ xóa tồn đọng, không đổi chu kỳ họp 30 ngày. Quá SLA chung giảm từ 96,67% (6 hồ sơ mỗi phiên) xuống 42,50% rồi đứng yên từ 14 hồ sơ mỗi phiên (chạy thêm 50 và 200 hồ sơ mỗi phiên vẫn 42,50%), vì hồ sơ cấp 1 (SLA 7 ngày) vẫn chờ trung bình 15,88 ngày để đợi phiên sau, quá SLA 76%, riêng CAM quá 57,14%. Phân tầng đạt 0,00% quá SLA vì cấp 1 và cấp 2 không phải chờ Ủy ban, Ủy ban chỉ nhận 18 hồ sơ cấp 3.
 
 ## 3 · Thách thức
 

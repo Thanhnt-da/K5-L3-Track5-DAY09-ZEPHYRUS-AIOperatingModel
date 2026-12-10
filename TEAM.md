@@ -46,6 +46,6 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - Điều học được: Trả lại hồ sơ là quyết định hợp lệ — DriverFast v2 thiếu kiểm định độc lập thực sự (nhóm xây viết báo cáo kiểm định của chính mình là vi phạm tách nhiệm vụ). Phân cấp cắt giảm tải cho Ủy ban: nếu không có quy tắc R3b, BonusFit sẽ trôi vào CAP_2 và Ủy ban không bao giờ thấy nó dù nó ảnh hưởng đến thu nhập 42.000 tài xế.
 ### @dungtran16042003-afk
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Rà lại và sửa phần phân cấp, phê duyệt và sổ đăng ký (Lab 9 bước 2 đến 4, capstone) theo quy-tac-phan-cap.md: thêm R3a cho BonusFit, R3c cho GiongNoi; xếp lại A01, A03 từ CAP_1 sang CAP_2 vì có dữ liệu cá nhân và khách thấy kết quả; bổ sung R3a, R3b, R2c còn thiếu cho A05, A06, A08, A11; bỏ các tháng kiểm định không có nguồn (ghi CHUA); đổi chủ hệ thống A05 từ tuyến 2 sang tuyến 1. Chạy kt1, kt2 và viết lại phần giải thích của câu 1, câu 2 trong tra-loi.md theo số trong ket-qua/.
+- Điều học được: Máy chỉ kiểm hình thức nên một sổ có thể xanh mà vẫn sai: thiếu một quy tắc R3 hay xếp nhầm cấp thì chỉ người đọc đối chiếu với quy tắc mới thấy. Số liệu kt1, kt2 cho thấy cấp phân tầng giúp Ủy ban nhẹ hơn nhiều so với một cửa (0% so với 96,67% quá SLA), và thêm sức chứa không thay được việc đổi chu kỳ.
 
