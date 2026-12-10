@@ -65,6 +65,18 @@ Hai nhóm mục cấm. Nhóm A là mức sàn theo danh sách CM1–CM5 trong `d
 - Cấp 1: thẩm định lại khi đổi mục đích.
 - Ngoại lệ: Ủy ban Quản trị AI có thể cấp ngoại lệ cho thời hạn thẩm định lại, nhưng phải ghi rõ lý do và hạn mới vào sổ đăng ký.
 
+### Kế hoạch kiểm định độc lập cho hệ thống cấp 3 đang chạy mà chưa kiểm định
+
+Sổ đăng ký ghi A05, A08, A11 là cấp 3, đang chạy, `kiem_dinh_gan_nhat = CHUA`. Nhóm Kiểm định mô hình (báo cáo cho Giám đốc Rủi ro, không cho CTO) làm báo cáo kiểm định độc lập (`EV-KD`), kèm kiểm định công bằng (`EV-CB`), và trình Ủy ban Quản trị AI. Chủ hệ thống nộp tài liệu, không tự kiểm định và không tự chấp nhận rủi ro. Thứ tự theo phát hiện ở phần B câu 4 (`ket-qua/kt4-so-dang-ky.md`). Các hạn dưới đây là đề xuất của nhóm, Ủy ban xác nhận ở phiên họp gần nhất.
+
+| Hệ thống | Vì sao ưu tiên | Kiểm định gì | Biện pháp tạm thời đến khi có `EV-KD` | Hạn trình Ủy ban |
+|---|---|---|---|---|
+| A05 · Phát hiện cuốc xe gian lận | Production chạy fraud-v9, sổ ghi fraud-v7; mục đích đã đổi sang tự động khóa tài khoản tài xế mà chưa thẩm định, trái mục cấm B2 ở mục 6 | Tỷ lệ báo động nhầm theo nhóm tài xế, so v7 với v9, luồng người xem lại trong 24 giờ và kênh khiếu nại (`EV-CN`) | Tắt chức năng tự động khóa tài khoản; mọi cuốc bị giữ tiền đều qua Nhóm Xử lý khiếu nại tài xế xem lại | 2027-02 |
+| A08 · SafeScore | Quá hạn thẩm định lại 16 tháng; điểm ảnh hưởng thưởng và kỷ luật tài xế | Độ chính xác so với dữ liệu sự cố thật, chênh lệch theo nhóm tài xế, cách dùng điểm trong quyết định kỷ luật | Không dùng điểm SafeScore làm căn cứ duy nhất để kỷ luật; mỗi quyết định kỷ luật có người xem lại | 2027-03 |
+| A11 · FaceCheck | Production chạy matnhan-3.4 của nhà cung cấp, sổ ghi 3.1; dữ liệu sinh trắc | Tỷ lệ từ chối nhầm theo nhóm người với bản 3.4, điều khoản cập nhật phiên bản của nhà cung cấp (`EV-NCC`), DPIA còn đúng không (`EV-DPIA`, DPO duyệt) | Đối chiếu thất bại thì chuyển nhân viên kiểm tra thủ công, không tự chặn ca làm | 2027-03 |
+
+Phòng Rủi ro AI theo dõi hạn trong sổ đăng ký và báo cáo tiến độ ở mỗi phiên Ủy ban. Quá hạn mà chưa có `EV-KD` thì Ủy ban quyết định giữ biện pháp tạm thời, thu hẹp phạm vi hay dừng hệ thống. Khi có báo cáo, cập nhật `kiem_dinh_gan_nhat` trong sổ bằng tháng ký báo cáo.
+
 ## 9. Chủ sở hữu chính sách
 
 - Chủ sở hữu: Giám đốc Rủi ro (CRO).
