@@ -10,4 +10,4 @@
 
 ## Nguồn đã kiểm lại
 
-- …
+- Chu trình 1 (`ngay-09/ba-tuyen.csv`): bản nháp do trợ lý AI (Claude) soạn, @thanhnt-da đọc lại và duyệt trước khi commit. Đã đối chiếu: tuyến của từng vai với bảng ba tuyến trong `du-lieu/tom-tat-bo-may-va-mrm.md` (mục 1); việc từng vai làm với `du-lieu/vai-tro.csv`; mã `bao_cao_cho` với `du-lieu/to-chuc.csv`. `scripts/kiem_ba_tuyen.py` không còn lỗi. Chỗ là phán đoán của nhóm: V6 báo cáo cho `UB_KT` vì `to-chuc.csv` không ghi trực tiếp người quản lý Kiểm toán nội bộ, chỉ ghi Ủy ban Kiểm toán "giám sát kiểm toán nội bộ".
