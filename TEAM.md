@@ -34,8 +34,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @thanhnt-da
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Trưởng nhóm và người tích hợp. Chia việc thành bốn issue và bảng vai xoay; làm chu trình 1 (`ba-tuyen.csv`) và chọn giữ ba mục cấm riêng của CaseCo ở chu trình 2 thay vì chép lại CM1–CM5 (bản nháp có trợ lý AI, đã ghi nguồn trong `lab-9.md`). Gộp PR #5 và PR #6, chọn bản cho từng file xung đột, rồi sửa các chỗ lệch nhau giữa các file: chủ hệ thống A05 từ tuyến 2 sang Giám đốc Vận hành tài xế, mục cấm trong chính sách và Charter cho khớp chu trình 2, và thêm kế hoạch kiểm định độc lập cho A05, A08, A11.
+- Điều học được: Máy kiểm báo "Sẵn sàng nộp" không có nghĩa là các file nói cùng một điều. Chính sách, Charter và sổ đăng ký từng ghi ba mục cấm khác nhau và hai chủ hệ thống khác nhau cho A05 mà vẫn qua script, chỉ đọc chéo mới thấy. Tách nhiệm vụ cũng vậy: chủ hệ thống A05 nằm ở tuyến 2 thì không ai ở tuyến 2 còn đứng ngoài để thách thức nó.
 ### @hann1holic
 
 - Việc đã làm: Ghi biên bản trả lại hồ sơ DriverFast v2, chỉ rõ bằng chứng cần bổ sung và người phụ trách trước khi trình lại Ủy ban.
