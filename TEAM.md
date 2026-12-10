@@ -38,8 +38,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - Điều học được:
 ### @hann1holic
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Ghi biên bản trả lại hồ sơ DriverFast v2, chỉ rõ bằng chứng cần bổ sung và người phụ trách trước khi trình lại Ủy ban.
+- Điều học được: AUC 0,81 do nhóm phát triển báo cáo chưa cho Ủy ban biết mô hình sẽ từ chối nhầm bao nhiêu ứng viên ở ngưỡng 0,2 tại Ba Lan. Để ra quyết định, Ủy ban cần kiểm định độc lập đúng ngưỡng và đúng nhóm ứng viên sẽ chịu tác động.
 ### @aialphaproduct
 
 - Việc đã làm:
