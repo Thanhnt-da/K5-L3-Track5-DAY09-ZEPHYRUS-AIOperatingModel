@@ -93,13 +93,9 @@
 
 ## Bộ máy quản trị AI
 
-Điền ở Ngày 9.
-
-> Thay dòng "Điền ở Ngày 9." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Ủy ban Quản trị AI: ai chủ trì, thành viên, nhịp họp, và cách nối với Hội đồng quản trị dữ liệu (Ngày 2): <...>
-> - Ba tuyến cho AI: ai ở tuyến 1, 2, 3, và người kiểm định báo cáo cho ai: <link ngay-09/ba-tuyen.csv>
-> - Chính sách AI (bản phác thảo) và ba sử dụng bị cấm quan trọng nhất: <link capstone/khung-ai/chinh-sach-ai.md>
-> - Sổ đăng ký AI: số hệ thống theo từng cấp nội bộ, ai giữ sổ, nhịp cập nhật: <link capstone/khung-ai/so-dang-ky-ai.csv>
-> - Quy trình tiếp nhận: cấp nào ai phê duyệt, cần bằng chứng gì: <...>
-> - Hệ thống sẽ làm đánh giá tác động trước Checkpoint 2, và phần nào dùng lại từ DPIA Ngày 6: <link capstone/khung-ai/danh-gia-tac-dong.md>
+- Ủy ban Quản trị AI: Giám đốc Rủi ro (CRO) chủ trì; thành viên gồm Pháp chế, DPO, Giám đốc Công nghệ, Giám đốc Vận hành, Giám đốc Chăm sóc khách hàng, Trưởng phòng Tuyển dụng tài xế; họp hàng tháng. Nối với Hội đồng quản trị dữ liệu: dùng chung danh mục hệ thống (A01–A11), cùng lịch thẩm định lại, và Giám đốc Rủi ro tham dự cả hai ủy ban.
+- Ba tuyến cho AI: Tuyến 1 — chủ hệ thống nghiệp vụ (Giám đốc Vận hành, Giám đốc Sản phẩm, Trưởng phòng Tuyển dụng) sở hữu rủi ro; Tuyến 2 — Phòng Rủi ro AI, Nhóm Kiểm định mô hình, DPO thách thức và giám sát (Nhóm Kiểm định báo cáo cho CRO, không báo cáo cho CTO); Tuyến 3 — Kiểm toán nội bộ báo cáo Ủy ban Kiểm toán thuộc HĐQT. Chi tiết tại `ngay-09/ba-tuyen.csv`.
+- Chính sách AI (bản phác thảo): ba sử dụng bị cấm quan trọng nhất là (1) không suy luận cảm xúc/thái độ từ giọng nói hay khuôn mặt để ảnh hưởng đến thu nhập tài xế, (2) không dùng dân tộc/quốc tịch/biến thay thế trong bất kỳ mô hình nào, (3) không dùng dữ liệu hành vi ngoài nền tảng CaseCo. Chi tiết tại `capstone/khung-ai/chinh-sach-ai.md`.
+- Sổ đăng ký AI: 7 hệ thống — 2 cấp 1, 1 cấp 2, 4 cấp 3; Phòng Rủi ro AI giữ sổ; cập nhật mỗi khi có hệ thống mới hoặc thay đổi trạng thái. Chi tiết tại `capstone/khung-ai/so-dang-ky-ai.csv`.
+- Quy trình tiếp nhận: Cấp 1 — chủ hệ thống tự phê duyệt với phiếu tiếp nhận và tự đánh giá rủi ro; Cấp 2 — Trưởng phòng Rủi ro AI (và DPO nếu có dữ liệu cá nhân) phê duyệt với thêm DPIA và đánh giá nhà cung cấp nếu bên thứ ba; Cấp 3 — Ủy ban Quản trị AI phê duyệt sau báo cáo kiểm định độc lập, đánh giá tác động AI, kế hoạch giám sát và ý kiến Pháp chế.
+- Hệ thống làm đánh giá tác động trước Checkpoint 2: BonusFit (T1) là ưu tiên — rủi ro cao nhất với 42.000 tài xế và tác động trực tiếp đến thu nhập; phần dữ liệu cá nhân dùng lại từ DPIA Ngày 6 (luồng dữ liệu lịch sử chuyến, cơ sở pháp lý, biện pháp bảo vệ). Chi tiết tại `capstone/khung-ai/danh-gia-tac-dong.md`.
